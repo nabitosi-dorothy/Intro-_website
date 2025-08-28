@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Stabex Filling Station Uganda</title>
+    <link rel="stylesheet" type="text/CSS" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>STABEX</h1>
+                <p>Filling Station</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="home.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="contact-header">
+            <h1>Contact Us</h1>
+            <p>Have questions or feedback? We're here to help! Reach out to our team at Stabex Filling Station Uganda.</p>
+        </div>
+
+        <div class="contact-content">
+            <div class="contact-form">
+                <h2>Send Us a Message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                        <div id="nameError" class="form-error">Please enter your name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div id="emailError" class="form-error">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">-- Select a subject --</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="business">Business Proposal</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div id="subjectError" class="form-error">Please select a subject</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required></textarea>
+                        <div id="messageError" class="form-error">Please enter your message</div>
+                    </div>
+                    
+                    <button type="submit">Send Message</button>
+                </form>
+
+                <div id="formResponse" class="form-response">
+                    <h3>Thank you for contacting us!</h3>
+                    <p>We have received your message and will get back to you shortly.</p>
+                    <div id="submissionDetails"></div>
+                </div>
+            </div>
+            <div class="map-container">
+                <div class="map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7570842044497!2d32.5934163!3d0.3178746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb8080b3bbbd%3A0x4e3562c4547f4cb9!2sJinja%20Rd%2C%20Kampala%2C%20Uganda!5e0!3m2!1sen!2sus!4v1690565672345!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Stabex Filling Station</h3>
+                    <p>Your trusted partner for quality fuel and exceptional service.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 715 Bunyangabu district, Uganda</p>
+                    <p><i class="fas fa-phone"></i> +256 788 637 536</p>
+                    <p><i class="fas fa-envelope"></i> info@stabexfillingstations.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Stabex Filling Station. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const formResponse = document.getElementById('formResponse');
+            const submissionDetails = document.getElementById('submissionDetails');
+            
+            // Error elements
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const subjectError = document.getElementById('subjectError');
+            const messageError = document.getElementById('messageError');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Reset error messages
+                nameError.style.display = 'none';
+                emailError.style.display = 'none';
+                subjectError.style.display = 'none';
+                messageError.style.display = 'none';
+                
+                // Get form values
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value.trim();
+                
+                // Validate form
+                let isValid = true;
+                
+                if (name === '') {
+                    nameError.style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (email === '' || !validateEmail(email)) {
+                    emailError.style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (subject === '') {
+                    subjectError.style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (message === '') {
+                    messageError.style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Format the submission details
+                    let submissionHTML = `
+                        <h4>Your Details:</h4>
+                        <p><strong>Name:</strong> ${name}</p>
+                        <p><strong>Email:</strong> ${email}</p>
+                    `;
+                    
+                    if (phone) {
+                        submissionHTML += `<p><strong>Phone:</strong> ${phone}</p>`;
+                    }
+                    
+                    submissionHTML += `
+                        <p><strong>Subject:</strong> ${getSubjectText(subject)}</p>
+                        <p><strong>Message:</strong> ${message}</p>
+                    `;
+                    
+                    // Display submission details
+                    submissionDetails.innerHTML = submissionHTML;
+                    
+                    // Show the response message
+                    formResponse.style.display = 'block';
+                    
+                    // Hide the form
+                    contactForm.reset();
+                    
+                    // Scroll to the response message
+                    formResponse.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // Helper function to validate email
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            // Helper function to get subject text
+            function getSubjectText(value) {
+                const subjects = {
+                    'general': 'General Inquiry',
+                    'feedback': 'Feedback',
+                    'complaint': 'Complaint',
+                    'business': 'Business Proposal',
+                    'other': 'Other'
+                };
+                
+                return subjects[value] || value;
+            }
+        });
+    </script>
+</body>
+</html>
